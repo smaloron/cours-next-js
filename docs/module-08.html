@@ -1,0 +1,183 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="keywords" content="['Next.js', 'React', 'Formation'],"><meta name="built-on" content="2025-11-25T11:20:40.665679"><meta name="keywords" content="['Next.js', 'React', 'Formation'],"><title>Module 8 : SEO et M&eacute;tadonn&eacute;es | next</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"1-metadata-api-statique","level":0,"title":"1. Metadata API (Statique)","anchor":"#1-metadata-api-statique"},{"id":"2-m-tadonn-es-dynamiques","level":0,"title":"2. Métadonnées Dynamiques","anchor":"#2-m-tadonn-es-dynamiques"},{"id":"3-open-graph-r-seaux-sociaux","level":0,"title":"3. Open Graph (Réseaux Sociaux)","anchor":"#3-open-graph-r-seaux-sociaux"},{"id":"4-sitemap-et-robots","level":0,"title":"4. Sitemap et Robots","anchor":"#4-sitemap-et-robots"},{"id":"tp-optimisation-seo-d-un-blog","level":0,"title":"TP : Optimisation SEO d\u0027un Blog","anchor":"#tp-optimisation-seo-d-un-blog"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 8 : SEO et M&eacute;tadonn&eacute;es | next"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="next Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-08.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 8 : SEO et M&eacute;tadonn&eacute;es | next"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-08.html#webpage",
+    "url": "writerside-documentation/module-08.html",
+    "name": "Module 8 : SEO et M&eacute;tadonn&eacute;es | next",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "next Help"
+}</script><!-- End Schema.org --></head><body data-id="module-08" data-main-title="Module 8 : SEO et Métadonnées" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>next  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-08" id="module-08.md">Module 8 : SEO et Métadonnées</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><ul class="list _bullet" id="z3x3uxz_13"><li class="list__item" id="z3x3uxz_14"><p id="z3x3uxz_19">Comprendre l'importance des m&eacute;tadonn&eacute;es pour le r&eacute;f&eacute;rencement (SEO).</p></li><li class="list__item" id="z3x3uxz_15"><p id="z3x3uxz_20">D&eacute;finir des m&eacute;tadonn&eacute;es statiques (<code class="code" id="z3x3uxz_21">layout.tsx</code>).</p></li><li class="list__item" id="z3x3uxz_16"><p id="z3x3uxz_22">G&eacute;n&eacute;rer des m&eacute;tadonn&eacute;es dynamiques pour les pages de contenu (<code class="code" id="z3x3uxz_23">generateMetadata</code>).</p></li><li class="list__item" id="z3x3uxz_17"><p id="z3x3uxz_24">Configurer l'apparence des liens sur les r&eacute;seaux sociaux (Open Graph).</p></li><li class="list__item" id="z3x3uxz_18"><p id="z3x3uxz_25">G&eacute;n&eacute;rer automatiquement un <code class="code" id="z3x3uxz_26">sitemap.xml</code> et un <code class="code" id="z3x3uxz_27">robots.txt</code>.</p></li></ul></section><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="z3x3uxz_28">Vous avez construit une application magnifique. Elle est rapide, elle est belle, elle fonctionne. Mais il y a un probl&egrave;me : <span class="control" id="z3x3uxz_33">personne ne peut la trouver.</span></p><p id="z3x3uxz_29">Si Google ne comprend pas de quoi parle votre site, vous serez invisible. Si votre lien ressemble &agrave; une ligne de texte ennuyeuse sur Facebook ou LinkedIn, personne ne cliquera dessus.</p><p id="z3x3uxz_30">Next.js poss&egrave;de l'un des meilleurs syst&egrave;mes de gestion du SEO (Search Engine Optimization) du march&eacute;.</p><aside class="prompt" data-type="note" data-title="" id="z3x3uxz_31"><p><b id="z3x3uxz_34">Analogie : La Biblioth&egrave;que</b><br> Imaginez que votre site est un livre dans une biblioth&egrave;que immense (Internet). <br> Les <b id="z3x3uxz_37">M&eacute;tadonn&eacute;es</b>, c'est la fiche cartonn&eacute;e dans le catalogue de la biblioth&egrave;que. Elle indique le titre, l'auteur et le r&eacute;sum&eacute;. Sans cette fiche, le biblioth&eacute;caire (Google) ne peut pas classer votre livre, et les lecteurs ne peuvent pas savoir s'il les int&eacute;resse avant de l'ouvrir.</p></aside></section><section class="chapter"><h2 id="1-metadata-api-statique" data-toc="1-metadata-api-statique">1. Metadata API (Statique)</h2><p id="z3x3uxz_38">Dans l'App Router, on ne manipule plus manuellement la balise <code class="code" id="z3x3uxz_41">&lt;head&gt;</code> HTML. On exporte un objet constant nomm&eacute; <code class="code" id="z3x3uxz_42">metadata</code>.</p><section class="chapter"><h3 id="dans-layout-tsx-global" data-toc="dans-layout-tsx-global">Dans <code class="code" id="z3x3uxz_46">layout.tsx</code> (Global)</h3><p id="z3x3uxz_44">C'est ici qu'on d&eacute;finit les valeurs par d&eacute;faut pour tout le site.</p><div class="code-block" data-lang="ts">
+// app/layout.tsx
+import type {Metadata} from 'next';
+
+export const metadata: Metadata = {
+    title: {
+        template: '%s | Mon Super Site', // %s sera remplacé par le titre de la page enfant
+        default: 'Mon Super Site - Accueil', // Titre par défaut si la page n'en a pas
+    },
+    description: 'La meilleure application Next.js du monde.',
+    keywords: ['Next.js', 'React', 'Formation'],
+};
+
+export default function RootLayout({children}) {
+    // ...
+}
+</div></section><section class="chapter"><h3 id="dans-page-tsx-sp-cifique" data-toc="dans-page-tsx-sp-cifique">Dans <code class="code" id="z3x3uxz_51">page.tsx</code> (Sp&eacute;cifique)</h3><p id="z3x3uxz_48">Si vous d&eacute;finissez un titre dans une page, il remplacera ou compl&eacute;tera celui du layout.</p><div class="code-block" data-lang="ts">
+// app/about/page.tsx
+import type {Metadata} from 'next';
+
+export const metadata: Metadata = {
+    title: 'À propos',
+    // Résultat final dans l'onglet : &quot;À propos | Mon Super Site&quot;
+    description: &quot;Découvrez notre équipe.&quot;,
+};
+
+export default function Page() {
+    return &lt;h1&gt;À
+    propos &lt; /h1&gt;;
+}
+</div></section></section><section class="chapter"><h2 id="2-m-tadonn-es-dynamiques" data-toc="2-m-tadonn-es-dynamiques">2. M&eacute;tadonn&eacute;es Dynamiques</h2><section class="chapter"><h3 id="le-probl-me" data-toc="le-probl-me">Le Probl&egrave;me</h3><p id="z3x3uxz_54">Pour une page de produit (<code class="code" id="z3x3uxz_55">/products/123</code>), vous ne pouvez pas &eacute;crire le titre en dur. Il d&eacute;pend du produit charg&eacute; depuis la base de donn&eacute;es.</p></section><section class="chapter"><h3 id="la-solution-generatemetadata" data-toc="la-solution-generatemetadata">La Solution : <code class="code" id="z3x3uxz_60">generateMetadata</code></h3><p id="z3x3uxz_57">Au lieu d'exporter une variable <code class="code" id="z3x3uxz_61">const</code>, vous exportez une fonction <code class="code" id="z3x3uxz_62">async</code>.</p><div class="code-block" data-lang="ts">
+// app/products/[id]/page.tsx
+import type {Metadata} from 'next';
+
+type Props = {
+    params: { id: string }
+}
+
+// Fonction spéciale appelée par Next.js avant le rendu
+export async function generateMetadata({params}: Props): Promise&lt;Metadata&gt; {
+    // 1. Récupérer les données (Next.js déduplique cette requête automatiquement)
+    const product = await fetch(`https://api.example.com/products/${params.id}`)
+        .then((res) =&gt; res.json());
+
+    // 2. Retourner l'objet metadata
+    return {
+        title: product.name,
+        description: `Achetez ${product.name} au meilleur prix.`,
+    };
+}
+
+// Votre composant de page habituel
+export default function Page({params}: Props) {
+    // ...
+}
+</div></section></section><section class="chapter"><h2 id="3-open-graph-r-seaux-sociaux" data-toc="3-open-graph-r-seaux-sociaux">3. Open Graph (R&eacute;seaux Sociaux)</h2><p id="z3x3uxz_63">L'Open Graph (OG), c'est le standard qui permet &agrave; Facebook, Twitter (X), LinkedIn et Discord d'afficher une belle &quot; carte&quot; avec une image quand on partage votre lien.</p><div class="code-block" data-lang="ts">
+export const metadata: Metadata = {
+    title: 'Mon Article',
+    openGraph: {
+        title: 'Mon Article',
+        description: 'Lisez ceci absolument !',
+        url: 'https://monsite.com/article',
+        siteName: 'Mon Super Site',
+        images: [
+            {
+                url: 'https://monsite.com/og-image.jpg',
+                width: 800,
+                height: 600,
+            },
+        ],
+        locale: 'fr_FR',
+        type: 'website',
+    },
+};
+</div><aside class="prompt" data-type="tip" data-title="" id="z3x3uxz_65"><p><b id="z3x3uxz_67">Astuce Pro :</b> Next.js permet de g&eacute;n&eacute;rer des images Open Graph dynamiquement ! Cr&eacute;ez un fichier <code class="code" id="z3x3uxz_68">opengraph-image.tsx</code> dans le dossier de votre route. Vous pouvez utiliser du code (CSS/JSX) pour dessiner l'image qui sera g&eacute;n&eacute;r&eacute;e automatiquement.</p></aside></section><section class="chapter"><h2 id="4-sitemap-et-robots" data-toc="4-sitemap-et-robots">4. Sitemap et Robots</h2><p id="z3x3uxz_69">Ce sont des fichiers techniques essentiels pour les robots d'indexation (crawlers).</p><section class="chapter"><h3 id="app-robots-ts" data-toc="app-robots-ts"><code class="code" id="z3x3uxz_75">app/robots.ts</code></h3><p id="z3x3uxz_73">D&eacute;finit qui a le droit de visiter quoi.</p><div class="code-block" data-lang="ts">
+import {MetadataRoute} from 'next';
+
+export default function robots(): MetadataRoute.Robots {
+    return {
+        rules: {
+            userAgent: '*',
+            allow: '/',
+            disallow: '/admin/', // Interdire l'accès à l'admin aux robots
+        },
+        sitemap: 'https://monsite.com/sitemap.xml',
+    };
+}
+</div></section><section class="chapter"><h3 id="app-sitemap-ts" data-toc="app-sitemap-ts"><code class="code" id="z3x3uxz_80">app/sitemap.ts</code></h3><p id="z3x3uxz_77">Liste toutes les URLs de votre site pour aider Google &agrave; ne rien rater.</p><div class="code-block" data-lang="ts">
+import {MetadataRoute} from 'next';
+
+export default async function sitemap(): Promise&lt;MetadataRoute.Sitemap&gt; {
+    // 1. URLs statiques
+    const routes = ['', '/about', '/contact'].map((route) =&gt; ({
+        url: `https://monsite.com${route}`,
+        lastModified: new Date(),
+    }));
+
+    // 2. URLs dynamiques (ex: depuis une API)
+    const products = await fetch('https://api.example.com/products')
+        .then(res =&gt; res.json());
+
+    const productRoutes = products.map((product: any) =&gt; ({
+        url: `https://monsite.com/products/${product.id}`,
+        lastModified: new Date(),
+    }));
+
+    return [...routes, ...productRoutes];
+}
+</div></section></section><section class="chapter"><h2 id="tp-optimisation-seo-d-un-blog" data-toc="tp-optimisation-seo-d-un-blog">TP : Optimisation SEO d'un Blog</h2><p id="z3x3uxz_81"><span class="control" id="z3x3uxz_85">Objectif :</span> Rendre un blog &quot;Google Friendly&quot; et pr&ecirc;t &agrave; &ecirc;tre partag&eacute; sur Twitter.</p><p id="z3x3uxz_82"><span class="control" id="z3x3uxz_86">Consignes :</span></p><ol class="list _decimal" id="z3x3uxz_83" type="1"><li class="list__item" id="z3x3uxz_87"><p id="z3x3uxz_91"><span class="control" id="z3x3uxz_92">Layout Racine :</span> Configurez un mod&egrave;le de titre : <code class="code" id="z3x3uxz_93">&quot;%s - Mon Blog Tech&quot;</code>.</p></li><li class="list__item" id="z3x3uxz_88"><p id="z3x3uxz_94"><span class="control" id="z3x3uxz_95">Page Statique :</span> Ajoutez un titre &quot;Contact&quot; sur la page <code class="code" id="z3x3uxz_96">/contact</code>. V&eacute;rifiez que l'onglet affiche &quot;Contact - Mon Blog Tech&quot;.</p></li><li class="list__item" id="z3x3uxz_89"><p id="z3x3uxz_97"><span class="control" id="z3x3uxz_99">Page Dynamique :</span> Sur la page <code class="code" id="z3x3uxz_100">/blog/[slug]</code>, utilisez <code class="code" id="z3x3uxz_101">generateMetadata</code> pour :</p><ul class="list _bullet" id="z3x3uxz_98"><li class="list__item" id="z3x3uxz_102"><p id="z3x3uxz_104">Afficher le slug (ou un titre simul&eacute;) dans l'onglet.</p></li><li class="list__item" id="z3x3uxz_103"><p id="z3x3uxz_105">Ajouter une description.</p></li></ul></li><li class="list__item" id="z3x3uxz_90"><p id="z3x3uxz_106"><span class="control" id="z3x3uxz_107">Sitemap :</span> Cr&eacute;ez un fichier <code class="code" id="z3x3uxz_108">app/sitemap.ts</code> qui liste la page d'accueil et la page contact.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h3></div><div class="collapse__content"><aside class="prompt" data-type="tip" data-title="" id="z3x3uxz_109"><p id="z3x3uxz_111"><span class="control" id="z3x3uxz_119">1. <code class="code" id="z3x3uxz_120">app/layout.tsx</code></span></p><div class="code-block" data-lang="ts">
+import type { Metadata } from &quot;next&quot;;
+
+export const metadata: Metadata = {
+  title: {
+    template: '%s - Mon Blog Tech',
+    default: 'Mon Blog Tech',
+  },
+  description: 'Tutoriels et actualités web.',
+};
+// ... reste du layout
+</div><p id="z3x3uxz_113"><span class="control" id="z3x3uxz_121">2. <code class="code" id="z3x3uxz_122">app/contact/page.tsx</code></span></p><div class="code-block" data-lang="ts">
+import type { Metadata } from &quot;next&quot;;
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description: 'Nous envoyer un message.',
+};
+
+export default function Contact() {
+  return &lt;h1&gt;Contactez-nous&lt;/h1&gt;;
+}
+</div><p id="z3x3uxz_115"><span class="control" id="z3x3uxz_123">3. <code class="code" id="z3x3uxz_124">app/blog/[slug]/page.tsx</code></span></p><div class="code-block" data-lang="ts">
+type Props = { params: { slug: string } };
+
+export async function generateMetadata({ params }: Props) {
+  // Simulation de récupération de données
+  const title = params.slug.replace(/-/g, ' ').toUpperCase();
+  
+  return {
+    title: title,
+    description: `Lisez notre article complet sur ${title}`,
+    openGraph: {
+        title: title,
+        description: &quot;Un super article à lire.&quot;,
+    }
+  };
+}
+
+export default function BlogPost({ params }: Props) {
+  return &lt;h1&gt;Article : {params.slug}&lt;/h1&gt;;
+}
+</div><p id="z3x3uxz_117"><span class="control" id="z3x3uxz_125">4. <code class="code" id="z3x3uxz_126">app/sitemap.ts</code></span></p><div class="code-block" data-lang="ts">
+import { MetadataRoute } from 'next';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = 'https://mon-blog-demo.com';
+  
+  return [
+    {
+      url: baseUrl,
+      lastModified: new Date(),
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: new Date(),
+    },
+  ];
+}
+</div></aside></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><p id="z3x3uxz_127"><span class="control" id="z3x3uxz_138">Question 1 :</span> Quelle propri&eacute;t&eacute; permet de d&eacute;finir un mod&egrave;le de titre (ex: &quot;Page | Site&quot;) dans le layout ?</p><ol class="list _decimal" id="z3x3uxz_128" type="1"><li class="list__item" id="z3x3uxz_139"><p id="z3x3uxz_143"><code class="code" id="z3x3uxz_144">title.format</code></p></li><li class="list__item" id="z3x3uxz_140"><p id="z3x3uxz_145"><code class="code" id="z3x3uxz_146">title.template</code></p></li><li class="list__item" id="z3x3uxz_141"><p id="z3x3uxz_147"><code class="code" id="z3x3uxz_148">title.pattern</code></p></li><li class="list__item" id="z3x3uxz_142"><p id="z3x3uxz_149"><code class="code" id="z3x3uxz_150">title.layout</code></p></li></ol><p id="z3x3uxz_129"><span class="control" id="z3x3uxz_151">Question 2 :</span> Dans quel cas utiliser <code class="code" id="z3x3uxz_152">generateMetadata</code>?</p><ol class="list _decimal" id="z3x3uxz_130" type="1"><li class="list__item" id="z3x3uxz_153"><p id="z3x3uxz_156">Pour toutes les pages, c'est obligatoire.</p></li><li class="list__item" id="z3x3uxz_154"><p id="z3x3uxz_157">Pour les pages statiques comme &quot;&Agrave; propos&quot;.</p></li><li class="list__item" id="z3x3uxz_155"><p id="z3x3uxz_158">Pour les pages dynamiques dont le contenu d&eacute;pend d'une base de donn&eacute;es ou d'un param&egrave;tre URL.</p></li></ol><p id="z3x3uxz_131"><span class="control" id="z3x3uxz_159">Question 3 :</span> Si je d&eacute;finis une m&eacute;tadonn&eacute;e <code class="code" id="z3x3uxz_160">description</code> dans <code class="code" id="z3x3uxz_161">layout.tsx</code> et une autre dans <code class="code" id="z3x3uxz_162">page.tsx</code>, laquelle est affich&eacute;e ?</p><ol class="list _decimal" id="z3x3uxz_132" type="1"><li class="list__item" id="z3x3uxz_163"><p id="z3x3uxz_166">Celle du layout (priorit&eacute; au parent).</p></li><li class="list__item" id="z3x3uxz_164"><p id="z3x3uxz_167">Celle de la page (priorit&eacute; &agrave; l'enfant).</p></li><li class="list__item" id="z3x3uxz_165"><p id="z3x3uxz_168">Les deux concat&eacute;n&eacute;es.</p></li></ol><p id="z3x3uxz_133"><span class="control" id="z3x3uxz_169">Question 4 :</span> &Agrave; quoi sert l'Open Graph (<code class="code" id="z3x3uxz_170">openGraph</code> dans l'objet metadata) ?</p><ol class="list _decimal" id="z3x3uxz_134" type="1"><li class="list__item" id="z3x3uxz_171"><p id="z3x3uxz_174">&Agrave; afficher un graphique des visites du site.</p></li><li class="list__item" id="z3x3uxz_172"><p id="z3x3uxz_175">&Agrave; contr&ocirc;ler l'apparence du lien lorsqu'il est partag&eacute; sur les r&eacute;seaux sociaux.</p></li><li class="list__item" id="z3x3uxz_173"><p id="z3x3uxz_176">&Agrave; ouvrir des pop-ups graphiques.</p></li></ol><p id="z3x3uxz_135"><span class="control" id="z3x3uxz_177">Question 5 :</span> O&ugrave; doit-on placer le fichier <code class="code" id="z3x3uxz_178">sitemap.ts</code>?</p><ol class="list _decimal" id="z3x3uxz_136" type="1"><li class="list__item" id="z3x3uxz_179"><p id="z3x3uxz_182">Dans le dossier <code class="code" id="z3x3uxz_183">public/</code>.</p></li><li class="list__item" id="z3x3uxz_180"><p id="z3x3uxz_184">Dans le dossier <code class="code" id="z3x3uxz_185">app/api/</code>.</p></li><li class="list__item" id="z3x3uxz_181"><p id="z3x3uxz_186">Directement dans le dossier <code class="code" id="z3x3uxz_187">app/</code>.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-auto-valuation" data-toc="correction-auto-valuation">Correction Auto-&eacute;valuation</h3></div><div class="collapse__content"><aside class="prompt" data-type="tip" data-title="" id="z3x3uxz_188"><p id="z3x3uxz_190"><span class="control" id="z3x3uxz_192">R&eacute;ponses :</span></p><ol class="list _decimal" id="z3x3uxz_191" type="1"><li class="list__item" id="z3x3uxz_193"><p id="z3x3uxz_198"><span class="control" id="z3x3uxz_199">R&eacute;ponse 2 : <code class="code" id="z3x3uxz_200">title.template</code></span>.</p></li><li class="list__item" id="z3x3uxz_194"><p id="z3x3uxz_201"><span class="control" id="z3x3uxz_202">R&eacute;ponse 3 : Pour les pages dynamiques</span>.</p></li><li class="list__item" id="z3x3uxz_195"><p id="z3x3uxz_203"><span class="control" id="z3x3uxz_204">R&eacute;ponse 2 : Celle de la page</span>. Les m&eacute;tadonn&eacute;es les plus &quot;profondes&quot; &eacute;crasent celles des parents (sauf pour les listes/tableaux qui peuvent parfois fusionner).</p></li><li class="list__item" id="z3x3uxz_196"><p id="z3x3uxz_205"><span class="control" id="z3x3uxz_206">R&eacute;ponse 2 : &Agrave; contr&ocirc;ler l'apparence sur les r&eacute;seaux sociaux</span>.</p></li><li class="list__item" id="z3x3uxz_197"><p id="z3x3uxz_207"><span class="control" id="z3x3uxz_208">R&eacute;ponse 3 : Directement dans le dossier <code class="code" id="z3x3uxz_210">app/</code></span>. Next.js le d&eacute;tecte et g&eacute;n&egrave;re le XML &agrave; l'URL <code class="code" id="z3x3uxz_209">/sitemap.xml</code>.</p></li></ol></aside></div></div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="z3x3uxz_211">Le SEO n'est plus une magie noire complexe. Avec Next.js, c'est une partie int&eacute;grante du code. En configurant correctement vos m&eacute;tadonn&eacute;es, vous assurez &agrave; votre application la visibilit&eacute; qu'elle m&eacute;rite.</p><section class="chapter"><h3 id="pour-aller-plus-loin" data-toc="pour-aller-plus-loin">Pour aller plus loin</h3><p id="z3x3uxz_214">Votre application est compl&egrave;te : Frontend, Backend, Base de donn&eacute;es simul&eacute;e, Design, SEO. Il ne reste plus qu'une &eacute;tape : <span class="control" id="z3x3uxz_215">La mettre en ligne</span>. C'est le sujet du dernier module : le <span class="control" id="z3x3uxz_216">D&eacute;ploiement</span>.</p></section><section class="chapter"><h3 id="suggestion-de-projet-niveau-interm-diaire" data-toc="suggestion-de-projet-niveau-interm-diaire">Suggestion de projet (Niveau Interm&eacute;diaire)</h3><p id="z3x3uxz_217"><span class="control" id="z3x3uxz_219">&quot;Portfolio avec OG Image Dynamique&quot;</span>:</p><ul class="list _bullet" id="z3x3uxz_218"><li class="list__item" id="z3x3uxz_220"><p id="z3x3uxz_224">Reprenez votre portfolio.</p></li><li class="list__item" id="z3x3uxz_221"><p id="z3x3uxz_225">Ajoutez un fichier <code class="code" id="z3x3uxz_226">app/opengraph-image.tsx</code>.</p></li><li class="list__item" id="z3x3uxz_222"><p id="z3x3uxz_227">Faites en sorte que l'image g&eacute;n&eacute;r&eacute;e contienne votre nom et le titre de la page en gros texte sur un fond color&eacute;.</p></li><li class="list__item" id="z3x3uxz_223"><p id="z3x3uxz_228">Partagez le lien sur un outil de pr&eacute;visualisation (ex: opengraph.xyz) pour voir le r&eacute;sultat.</p></li></ul></section></section><div class="last-modified">25 novembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-07.html" class="navigation-links__prev">Module 7 : Backend et Route Handlers</a><a href="module-09.html" class="navigation-links__next">Module 9 : D&eacute;ploiement et Production</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>

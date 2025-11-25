@@ -1,0 +1,240 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-11-25T11:20:40.665615"><title>Module 5 : Mutations et Server Actions | next</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"1-introduction-aux-server-actions","level":0,"title":"1. Introduction aux Server Actions","anchor":"#1-introduction-aux-server-actions"},{"id":"2-revalidation-et-redirection","level":0,"title":"2. Revalidation et Redirection","anchor":"#2-revalidation-et-redirection"},{"id":"3-ux-tat-de-chargement-useformstatus","level":0,"title":"3. UX : État de chargement (useFormStatus)","anchor":"#3-ux-tat-de-chargement-useformstatus"},{"id":"4-validation-des-donn-es-zod","level":0,"title":"4. Validation des données (Zod)","anchor":"#4-validation-des-donn-es-zod"},{"id":"tp-le-livre-d-or-guestbook","level":0,"title":"TP : Le Livre d\u0027Or (Guestbook)","anchor":"#tp-le-livre-d-or-guestbook"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"🎓 Conclusion","anchor":"#conclusion"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 5 : Mutations et Server Actions | next"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="next Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-05.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 5 : Mutations et Server Actions | next"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-05.html#webpage",
+    "url": "writerside-documentation/module-05.html",
+    "name": "Module 5 : Mutations et Server Actions | next",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "next Help"
+}</script><!-- End Schema.org --></head><body data-id="module-05" data-main-title="Module 5 : Mutations et Server Actions" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>next  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-05" id="module-05.md">Module 5 : Mutations et Server Actions</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><ul class="list _bullet" id="z3x1xze_12"><li class="list__item" id="z3x1xze_13"><p id="z3x1xze_18">Comprendre le concept de <span class="control" id="z3x1xze_19">Server Action</span> (RPC).</p></li><li class="list__item" id="z3x1xze_14"><p id="z3x1xze_20">Cr&eacute;er des formulaires qui fonctionnent sans JavaScript c&ocirc;t&eacute; client (Progressive Enhancement).</p></li><li class="list__item" id="z3x1xze_15"><p id="z3x1xze_21">G&eacute;rer les mises &agrave; jour de l'interface apr&egrave;s une modification de donn&eacute;es (<code class="code" id="z3x1xze_22">revalidatePath</code>, <code class="code" id="z3x1xze_23">redirect</code>).</p></li><li class="list__item" id="z3x1xze_16"><p id="z3x1xze_24">Am&eacute;liorer l'exp&eacute;rience utilisateur (UX) avec <code class="code" id="z3x1xze_25">useFormStatus</code> et la gestion des erreurs.</p></li><li class="list__item" id="z3x1xze_17"><p id="z3x1xze_26">S&eacute;curiser les entr&eacute;es avec de la validation (Zod).</p></li></ul></section><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="z3x1xze_27">Jusqu'&agrave; pr&eacute;sent, nous avons appris &agrave; <span class="control" id="z3x1xze_34">lire</span> des donn&eacute;es. Maintenant, nous allons apprendre &agrave; en <span class="control" id="z3x1xze_35">&eacute;crire</span> (Cr&eacute;er, Modifier, Supprimer).</p><p id="z3x1xze_28">Dans une application React classique, pour envoyer un formulaire, vous deviez :</p><ol class="list _decimal" id="z3x1xze_29" type="1"><li class="list__item" id="z3x1xze_36"><p id="z3x1xze_41">Cr&eacute;er une API REST (<code class="code" id="z3x1xze_42">POST /api/contact</code>).</p></li><li class="list__item" id="z3x1xze_37"><p id="z3x1xze_43">Dans votre composant, cr&eacute;er un &eacute;tat <code class="code" id="z3x1xze_44">useState</code> pour chaque champ.</p></li><li class="list__item" id="z3x1xze_38"><p id="z3x1xze_45">G&eacute;rer le <code class="code" id="z3x1xze_46">onSubmit</code> avec <code class="code" id="z3x1xze_47">e.preventDefault()</code>.</p></li><li class="list__item" id="z3x1xze_39"><p id="z3x1xze_48">Faire un <code class="code" id="z3x1xze_49">fetch</code> vers votre API.</p></li><li class="list__item" id="z3x1xze_40"><p id="z3x1xze_50">G&eacute;rer le chargement et les erreurs.</p></li></ol><p id="z3x1xze_30">C'est long. Tr&egrave;s long.</p><p id="z3x1xze_31">Next.js introduit les <span class="control" id="z3x1xze_51">Server Actions</span>. C'est une fonctionnalit&eacute; qui vous permet d'appeler une fonction qui s'ex&eacute;cute sur le serveur <span class="control" id="z3x1xze_52">directement depuis votre composant</span>, comme si c'&eacute;tait une fonction locale.</p><aside class="prompt" data-type="note" data-title="" id="z3x1xze_32"><p><b id="z3x1xze_53">Analogie : Le Tube Pneumatique</b><br> Imaginez les anciens syst&egrave;mes de tubes pneumatiques dans les banques ou les grands magasins. <br> Avec une API classique, vous devez sortir du b&acirc;timent, prendre votre voiture, aller au centre de traitement, d&eacute;poser votre dossier et revenir. <br> Avec les <b id="z3x1xze_57">Server Actions</b>, vous mettez votre formulaire dans une capsule, vous l'ins&eacute;rez dans le tube directement depuis votre bureau (le composant), et &quot;Vloum !&quot;, il est aspir&eacute; vers le serveur, trait&eacute;, et la r&eacute;ponse revient par le m&ecirc;me tube. Vous n'avez pas quitt&eacute; votre chaise, et vous n'avez pas eu besoin de construire de route.</p></aside></section><section class="chapter"><h2 id="1-introduction-aux-server-actions" data-toc="1-introduction-aux-server-actions">1. Introduction aux Server Actions</h2><section class="chapter"><h3 id="la-th-orie-la-directive-use-server" data-toc="la-th-orie-la-directive-use-server">La Th&eacute;orie : La directive <code class="code" id="z3x1xze_64">'use server'</code></h3><p id="z3x1xze_61">Une Server Action est une fonction asynchrone marqu&eacute;e par la directive <code class="code" id="z3x1xze_65">'use server'</code>. Elle peut &ecirc;tre d&eacute;finie :</p><ol class="list _decimal" id="z3x1xze_62" type="1"><li class="list__item" id="z3x1xze_66"><p id="z3x1xze_68">&Agrave; l'int&eacute;rieur d'un Server Component.</p></li><li class="list__item" id="z3x1xze_67"><p id="z3x1xze_69">Dans un fichier s&eacute;par&eacute; (recommand&eacute; pour la r&eacute;utilisabilit&eacute;).</p></li></ol><p id="z3x1xze_63">Quand vous appelez cette fonction depuis un formulaire ou un bouton, Next.js cr&eacute;e automatiquement une requ&ecirc;te HTTP POST en arri&egrave;re-plan. C'est transparent pour vous.</p></section><section class="chapter"><h3 id="exemple-simple-formulaire-sans-js" data-toc="exemple-simple-formulaire-sans-js">Exemple Simple : Formulaire sans JS</h3><p id="z3x1xze_70">Voici comment cr&eacute;er un formulaire qui fonctionne m&ecirc;me si le JavaScript est d&eacute;sactiv&eacute; sur le navigateur.</p><div class="code-block" data-lang="tsx">
+// app/page.tsx
+import {revalidatePath} from &quot;next/cache&quot;;
+
+// Base de données simulée (variable globale pour l'exemple)
+let todos: string[] = [&quot;Acheter du pain&quot;];
+
+export default function Page() {
+
+    // 1. Définition de l'action serveur
+    async function createTodo(formData: FormData) {
+        'use server'; // &lt;--- LA MAGIE OPÈRE ICI
+
+        const newTodo = formData.get(&quot;todo&quot;) as string;
+        console.log(&quot;Reçu sur le serveur :&quot;, newTodo);
+
+        // Simulation d'ajout en BDD
+        if (newTodo) todos.push(newTodo);
+
+        // Rafraîchir l'affichage
+        revalidatePath(&quot;/&quot;);
+    }
+
+    return (
+        &lt;main className=&quot;p-10&quot;&gt;
+            &lt;h1&gt;Ma Todo List&lt;/h1&gt;
+            &lt;ul&gt;
+                {todos.map((t, i) =&gt; &lt;li key={i}&gt;{t}&lt;/li&gt;)}
+            &lt;/ul&gt;
+
+            {/* 2. Connexion via l'attribut action */}
+            &lt;form action={createTodo} className=&quot;mt-4 border p-4&quot;&gt;
+                &lt;input
+                    name=&quot;todo&quot;
+                    className=&quot;border p-2 mr-2 text-black&quot;
+                    placeholder=&quot;Nouvelle tâche...&quot;
+                /&gt;
+                &lt;button type=&quot;submit&quot; className=&quot;bg-blue-500 text-white p-2&quot;&gt;
+                    Ajouter
+                &lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/main&gt;
+    );
+}
+</div><style>.theme-dark .plantuml > svg {filter: hue-rotate(180deg) invert(0.9);}div.plantuml {overflow-x: auto;}</style><div class="plantuml"><?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="461px" preserveAspectRatio="none" style="width:724px;height:461px;background:#FFFFFF;" version="1.1" viewBox="0 0 724 461" width="724px" zoomAndPan="magnify"><defs/><g><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="23" x2="23" y1="81.4883" y2="380.9727"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="236.5" x2="236.5" y1="81.4883" y2="380.9727"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="445.5" x2="445.5" y1="81.4883" y2="380.9727"/><line style="stroke:#181818;stroke-width:0.5;stroke-dasharray:5.0,5.0;" x1="662.5" x2="662.5" y1="81.4883" y2="380.9727"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="31" x="5" y="78.5352">User</text><ellipse cx="23.5" cy="13.5" fill="#E2E2F0" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M23.5,21.5 L23.5,48.5 M10.5,29.5 L36.5,29.5 M23.5,48.5 L10.5,63.5 M23.5,48.5 L36.5,63.5 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="31" x="5" y="393.5078">User</text><ellipse cx="23.5" cy="404.9609" fill="#E2E2F0" rx="8" ry="8" style="stroke:#181818;stroke-width:0.5;"/><path d="M23.5,412.9609 L23.5,439.9609 M10.5,420.9609 L36.5,420.9609 M23.5,439.9609 L10.5,454.9609 M23.5,439.9609 L36.5,454.9609 " fill="none" style="stroke:#181818;stroke-width:0.5;"/><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="88" x="192.5" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="74" x="199.5" y="70.5352">Navigateur</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="88" x="192.5" y="379.9727"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="74" x="199.5" y="400.5078">Navigateur</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="108" x="391.5" y="50"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="94" x="398.5" y="70.5352">Next.js Server</text><rect fill="#E2E2F0" height="30.4883" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="108" x="391.5" y="379.9727"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="94" x="398.5" y="400.5078">Next.js Server</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="116" x="601.5" y="78.5352">Base de Donn&#233;es</text><path d="M644.5,29 C644.5,19 662.5,19 662.5,19 C662.5,19 680.5,19 680.5,29 L680.5,55 C680.5,65 662.5,65 662.5,65 C662.5,65 644.5,65 644.5,55 L644.5,29 " fill="#E2E2F0" style="stroke:#181818;stroke-width:1.5;"/><path d="M644.5,29 C644.5,39 662.5,39 662.5,39 C662.5,39 680.5,39 680.5,29 " fill="none" style="stroke:#181818;stroke-width:1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="116" x="601.5" y="393.5078">Base de Donn&#233;es</text><path d="M644.5,406.4609 C644.5,396.4609 662.5,396.4609 662.5,396.4609 C662.5,396.4609 680.5,396.4609 680.5,406.4609 L680.5,432.4609 C680.5,442.4609 662.5,442.4609 662.5,442.4609 C662.5,442.4609 644.5,442.4609 644.5,432.4609 L644.5,406.4609 " fill="#E2E2F0" style="stroke:#181818;stroke-width:1.5;"/><path d="M644.5,406.4609 C644.5,416.4609 662.5,416.4609 662.5,416.4609 C662.5,416.4609 680.5,416.4609 680.5,406.4609 " fill="none" style="stroke:#181818;stroke-width:1.5;"/><polygon fill="#181818" points="224.5,108.7988,234.5,112.7988,224.5,116.7988,228.5,112.7988" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="23.5" x2="230.5" y1="112.7988" y2="112.7988"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="189" x="30.5" y="108.0566">Remplit le formulaire et valide</text><polygon fill="#181818" points="433.5,141.1094,443.5,145.1094,433.5,149.1094,437.5,145.1094" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="236.5" x2="439.5" y1="145.1094" y2="145.1094"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="185" x="243.5" y="140.3672">Envoie requ&#234;te POST (Cach&#233;e)</text><path d="M450,125.7988 L450,150.7988 L613,150.7988 L613,135.7988 L603,125.7988 L450,125.7988 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><path d="M603,125.7988 L603,135.7988 L613,135.7988 L603,125.7988 " fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="142" x="456" y="143.3672">Payload: { todo: "Lait" }</text><line style="stroke:#181818;stroke-width:1.0;" x1="445.5" x2="487.5" y1="177.4199" y2="177.4199"/><line style="stroke:#181818;stroke-width:1.0;" x1="487.5" x2="487.5" y1="177.4199" y2="190.4199"/><line style="stroke:#181818;stroke-width:1.0;" x1="446.5" x2="487.5" y1="190.4199" y2="190.4199"/><polygon fill="#181818" points="456.5,186.4199,446.5,190.4199,456.5,194.4199,452.5,190.4199" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="203" x="452.5" y="172.6777">Ex&#233;cute la fonction createTodo()</text><polygon fill="#181818" points="650.5,215.7305,660.5,219.7305,650.5,223.7305,654.5,219.7305" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="445.5" x2="656.5" y1="219.7305" y2="219.7305"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="73" x="452.5" y="214.9883">Insert "Lait"</text><line style="stroke:#181818;stroke-width:1.0;" x1="445.5" x2="487.5" y1="249.041" y2="249.041"/><line style="stroke:#181818;stroke-width:1.0;" x1="487.5" x2="487.5" y1="249.041" y2="262.041"/><line style="stroke:#181818;stroke-width:1.0;" x1="446.5" x2="487.5" y1="262.041" y2="262.041"/><polygon fill="#181818" points="456.5,258.041,446.5,262.041,456.5,266.041,452.5,262.041" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="109" x="452.5" y="244.2988">revalidatePath('/')</text><line style="stroke:#181818;stroke-width:1.0;" x1="445.5" x2="487.5" y1="291.3516" y2="291.3516"/><line style="stroke:#181818;stroke-width:1.0;" x1="487.5" x2="487.5" y1="291.3516" y2="304.3516"/><line style="stroke:#181818;stroke-width:1.0;" x1="446.5" x2="487.5" y1="304.3516" y2="304.3516"/><polygon fill="#181818" points="456.5,300.3516,446.5,304.3516,456.5,308.3516,452.5,304.3516" style="stroke:#181818;stroke-width:1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="180" x="452.5" y="286.6094">R&#233;g&#233;n&#232;re le HTML de la page</text><polygon fill="#181818" points="247.5,329.6621,237.5,333.6621,247.5,337.6621,243.5,333.6621" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="241.5" x2="444.5" y1="333.6621" y2="333.6621"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="161" x="253.5" y="328.9199">Renvoie le nouveau HTML</text><polygon fill="#181818" points="34.5,358.9727,24.5,362.9727,34.5,366.9727,30.5,362.9727" style="stroke:#181818;stroke-width:1.0;"/><line style="stroke:#181818;stroke-width:1.0;" x1="28.5" x2="235.5" y1="362.9727" y2="362.9727"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacing" textLength="165" x="40.5" y="358.2305">Affiche la liste mise &#224; jour</text><!--SRC=[RP51JiCm44NtFiKecxOBO9y54csHG2fGjUK0WpDDNBbsSCPH4U8kB0dNoCMO90Yrg1lBilxxC_yRDVi0pnK5LM9Weqs9ZY5vnDhao1H30bZ1p1fo_4z21xxSLR2cKDCW6wugGyONh0YIQNTc17FlNDjGrQlcKwMwYN1n_MkSmehsfJKCbc3hmpvQD86066gq9YCrw3fYc972hQkz8GZq6jjl9bW-hJSmdg4kPD14EIzlmUI5c2_npNhCKdW7zfbF8LcWuGG-r61sOdje6ns5jIYRECt6Ez21f8kDiEF94JEVfd3l90d_Efxn2zGd47o9N8n7LwF96TMgRVAsSUsNX9OAxZOFYwussQ74dFw0ayA6_A9sFjQ4iQUEYkegJk5ckpMwwAsigIJNtiYNj9-myp7y0000]--></g></svg></div></section></section><section class="chapter"><h2 id="2-revalidation-et-redirection" data-toc="2-revalidation-et-redirection">2. Revalidation et Redirection</h2><p id="z3x1xze_74">Une fois l'action effectu&eacute;e, l'interface utilisateur doit refl&eacute;ter le changement. Next.js ne met pas &agrave; jour le cache automatiquement, vous devez lui dire quoi faire.</p><section class="chapter"><h3 id="revalidatepath-path" data-toc="revalidatepath-path"><code class="code" id="z3x1xze_81">revalidatePath(path)</code></h3><p id="z3x1xze_79">Dit &agrave; Next.js : &quot;Les donn&eacute;es de cette URL ont chang&eacute;, oublie le cache et r&eacute;g&eacute;n&egrave;re la page lors de la prochaine visite ou imm&eacute;diatement&quot;.</p><ul class="list _bullet" id="z3x1xze_80"><li class="list__item" id="z3x1xze_82"><p id="z3x1xze_83">Exemple : Apr&egrave;s avoir ajout&eacute; un commentaire, on revalide <code class="code" id="z3x1xze_84">/post/123</code>.</p></li></ul></section><section class="chapter"><h3 id="redirect-path" data-toc="redirect-path"><code class="code" id="z3x1xze_89">redirect(path)</code></h3><p id="z3x1xze_86">Redirige l'utilisateur vers une autre page.</p><ul class="list _bullet" id="z3x1xze_87"><li class="list__item" id="z3x1xze_90"><p id="z3x1xze_91">Exemple : Apr&egrave;s avoir cr&eacute;&eacute; un produit, on redirige vers <code class="code" id="z3x1xze_92">/products</code>.</p></li></ul><aside class="prompt" data-type="warning" data-title="" id="z3x1xze_88"><p><b id="z3x1xze_93">Attention :</b> <code class="code" id="z3x1xze_94">redirect()</code> lance une erreur sp&eacute;ciale pour fonctionner. Elle doit toujours &ecirc;tre appel&eacute;e &agrave; la fin de l'action, en dehors des blocs <code class="code" id="z3x1xze_95">try/catch</code>.</p></aside></section><section class="chapter"><h3 id="exercice-1-formulaire-de-newsletter" data-toc="exercice-1-formulaire-de-newsletter">Exercice 1 : Formulaire de Newsletter</h3><p id="z3x1xze_96"><span class="control" id="z3x1xze_99">&Eacute;nonc&eacute; :</span></p><ol class="list _decimal" id="z3x1xze_97" type="1"><li class="list__item" id="z3x1xze_100"><p id="z3x1xze_104">Cr&eacute;ez une page <code class="code" id="z3x1xze_105">app/newsletter/page.tsx</code>.</p></li><li class="list__item" id="z3x1xze_101"><p id="z3x1xze_106">Ajoutez un formulaire simple avec un champ <code class="code" id="z3x1xze_107">email</code> et un bouton &quot;S'inscrire&quot;.</p></li><li class="list__item" id="z3x1xze_102"><p id="z3x1xze_108">Cr&eacute;ez une Server Action <code class="code" id="z3x1xze_110">subscribe</code> qui :</p><ul class="list _bullet" id="z3x1xze_109"><li class="list__item" id="z3x1xze_111"><p id="z3x1xze_114">Affiche l'email dans la console du serveur.</p></li><li class="list__item" id="z3x1xze_112"><p id="z3x1xze_115">Simule une attente de 1 seconde.</p></li><li class="list__item" id="z3x1xze_113"><p id="z3x1xze_116">Redirige l'utilisateur vers <code class="code" id="z3x1xze_117">/newsletter/merci</code>.</p></li></ul></li><li class="list__item" id="z3x1xze_103"><p id="z3x1xze_118">Cr&eacute;ez la page de destination <code class="code" id="z3x1xze_119">app/newsletter/merci/page.tsx</code> avec un message de succ&egrave;s.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h4 id="correction-exercice-1" data-toc="correction-exercice-1">Correction exercice 1</h4></div><div class="collapse__content"><aside class="prompt" data-type="tip" data-title="" id="z3x1xze_120"><p id="z3x1xze_122"><span class="control" id="z3x1xze_126">Fichier <code class="code" id="z3x1xze_127">app/newsletter/page.tsx</code></span></p><div class="code-block" data-lang="tsx">
+import { redirect } from &quot;next/navigation&quot;;
+
+export default function NewsletterPage() {
+  
+  async function subscribe(formData: FormData) {
+    'use server';
+    
+    const email = formData.get(&quot;email&quot;);
+    console.log(&quot;Nouvel inscrit :&quot;, email);
+    
+    // Simulation délai
+    await new Promise(r =&gt; setTimeout(r, 1000));
+    
+    // Redirection
+    redirect(&quot;/newsletter/merci&quot;);
+  }
+
+  return (
+    &lt;div className=&quot;p-10&quot;&gt;
+      &lt;h1 className=&quot;text-2xl mb-4&quot;&gt;Inscrivez-vous !&lt;/h1&gt;
+      &lt;form action={subscribe} className=&quot;flex gap-2&quot;&gt;
+        &lt;input 
+          type=&quot;email&quot; 
+          name=&quot;email&quot; 
+          required 
+          placeholder=&quot;votre@email.com&quot;
+          className=&quot;border p-2&quot;
+        /&gt;
+        &lt;button className=&quot;bg-green-600 text-white px-4 py-2&quot;&gt;Go&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  );
+}
+</div><p id="z3x1xze_124"><span class="control" id="z3x1xze_128">Fichier <code class="code" id="z3x1xze_129">app/newsletter/merci/page.tsx</code></span></p><div class="code-block" data-lang="tsx">
+export default function MerciPage() {
+  return (
+    &lt;div className=&quot;p-10 text-center&quot;&gt;
+      &lt;h1 className=&quot;text-4xl&quot;&gt;🎉 Merci !&lt;/h1&gt;
+      &lt;p&gt;Votre inscription est validée.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</div></aside></div></div></section></section></section><section class="chapter"><h2 id="3-ux-tat-de-chargement-useformstatus" data-toc="3-ux-tat-de-chargement-useformstatus">3. UX : &Eacute;tat de chargement (<code class="code" id="z3x1xze_135">useFormStatus</code>)</h2><p id="z3x1xze_131">Le probl&egrave;me avec l'approche &quot;Formulaire HTML basique&quot;, c'est que l'utilisateur ne sait pas si sa requ&ecirc;te est en cours de traitement. Il peut cliquer 10 fois sur le bouton.</p><p id="z3x1xze_132">Nous allons utiliser le hook <code class="code" id="z3x1xze_136">useFormStatus</code> pour d&eacute;sactiver le bouton pendant l'envoi.</p><aside class="prompt" data-type="note" data-title="" id="z3x1xze_133"><p><b id="z3x1xze_137">R&egrave;gle importante :</b> <code class="code" id="z3x1xze_138">useFormStatus</code> est un Hook, il ne fonctionne que dans un <b id="z3x1xze_139">Client Component</b>. De plus, il doit &ecirc;tre utilis&eacute; dans un composant qui est <b id="z3x1xze_140">&agrave; l'int&eacute;rieur</b> du <code class="code" id="z3x1xze_141">&lt;form&gt;</code>.</p></aside><section class="chapter"><h3 id="la-pratique-extraire-le-bouton" data-toc="la-pratique-extraire-le-bouton">La Pratique : Extraire le bouton</h3><p id="z3x1xze_142">Nous devons cr&eacute;er un composant bouton d&eacute;di&eacute;.</p><div class="code-block" data-lang="tsx">
+// components/SubmitButton.tsx
+'use client'; // Hook = Client
+
+import {useFormStatus} from &quot;react-dom&quot;;
+
+export default function SubmitButton() {
+    const {pending} = useFormStatus();
+
+    return (
+        &lt;button
+            type=&quot;submit&quot;
+            disabled={pending}
+            className={`p-2 text-white ${pending ? 'bg-gray-400' : 'bg-blue-500'}`}
+        &gt;
+            {pending ? &quot;Envoi...&quot; : &quot;Envoyer&quot;}
+        &lt;/button&gt;
+    );
+}
+</div><p id="z3x1xze_144">Ensuite, on l'utilise dans notre page serveur :</p><div class="code-block" data-lang="tsx">
+import SubmitButton from &quot;@/components/SubmitButton&quot;;
+
+// ... dans le JSX de la page
+&lt;form action={monAction}&gt;
+    &lt;input name=&quot;data&quot;/&gt;
+    &lt;SubmitButton/&gt; {/* Le bouton est &quot;enfant&quot; du form */}
+&lt;/form&gt;
+</div></section></section><section class="chapter"><h2 id="4-validation-des-donn-es-zod" data-toc="4-validation-des-donn-es-zod">4. Validation des donn&eacute;es (Zod)</h2><p id="z3x1xze_147">Ne faites jamais confiance &agrave; ce qui arrive du client. Un utilisateur malin peut modifier le HTML pour envoyer n'importe quoi.</p><p id="z3x1xze_148">Nous utiliserons la librairie <span class="control" id="z3x1xze_151">Zod</span> pour valider les sch&eacute;mas.</p><ol class="list _decimal" id="z3x1xze_149" type="1"><li class="list__item" id="z3x1xze_152"><p id="z3x1xze_155">Installez Zod : <code class="code" id="z3x1xze_156">npm install zod</code></p></li><li class="list__item" id="z3x1xze_153"><p id="z3x1xze_157">D&eacute;finissez un sch&eacute;ma.</p></li><li class="list__item" id="z3x1xze_154"><p id="z3x1xze_158">Validez dans l'action.</p></li></ol><section class="chapter"><h3 id="exemple-complet-s-curis" data-toc="exemple-complet-s-curis">Exemple complet s&eacute;curis&eacute;</h3><div class="code-block" data-lang="tsx">
+// actions.ts (Fichier séparé pour les actions)
+'use server';
+
+import {z} from &quot;zod&quot;;
+import {revalidatePath} from &quot;next/cache&quot;;
+
+// Définition du schéma
+const schema = z.object({
+    username: z.string().min(3, &quot;Le nom doit faire au moins 3 caractères&quot;),
+    email: z.string().email(&quot;Email invalide&quot;),
+});
+
+export async function registerUser(prevState: any, formData: FormData) {
+    // Extraction des données brutes
+    const rawData = {
+        username: formData.get(&quot;username&quot;),
+        email: formData.get(&quot;email&quot;),
+    };
+
+    // Validation
+    const validatedFields = schema.safeParse(rawData);
+
+    // Gestion erreur validation
+    if (!validatedFields.success) {
+        return {
+            message: &quot;Erreur de validation&quot;,
+            errors: validatedFields.error.flatten().fieldErrors,
+        };
+    }
+
+    // Si tout est OK
+    console.log(&quot;Sauvegarde en BDD :&quot;, validatedFields.data);
+
+    return {message: &quot;Utilisateur enregistré avec succès !&quot;};
+}
+</div><p id="z3x1xze_160"><span class="emphasis" id="z3x1xze_162">Note : Pour afficher ces erreurs de retour c&ocirc;t&eacute; client, on utilise g&eacute;n&eacute;ralement <code class="code" id="z3x1xze_163">useFormState</code> (ou <code class="code" id="z3x1xze_164">useActionState</code> dans les versions React Canary/19), mais cela d&eacute;passe le cadre de ce module d'introduction.</span></p></section></section><section class="chapter"><h2 id="tp-le-livre-d-or-guestbook" data-toc="tp-le-livre-d-or-guestbook">TP : Le Livre d'Or (Guestbook)</h2><p id="z3x1xze_165"><span class="control" id="z3x1xze_169">Objectif :</span> Cr&eacute;er un syst&egrave;me de commentaires complet avec Server Actions, Revalidation et Loading State.</p><p id="z3x1xze_166"><span class="control" id="z3x1xze_170">Consignes :</span></p><ol class="list _decimal" id="z3x1xze_167" type="1"><li class="list__item" id="z3x1xze_171"><p id="z3x1xze_175"><span class="control" id="z3x1xze_177">Donn&eacute;es :</span> Simulez une base de donn&eacute;es avec un tableau en m&eacute;moire (dans un fichier <code class="code" id="z3x1xze_178">lib/data.ts</code> par exemple) ou simplement en haut de votre fichier page.</p><ul class="list _bullet" id="z3x1xze_176"><li class="list__item" id="z3x1xze_179"><p id="z3x1xze_180">Structure : <code class="code" id="z3x1xze_181">{ id: number, name: string, message: string }</code>.</p></li></ul></li><li class="list__item" id="z3x1xze_172"><p id="z3x1xze_182"><span class="control" id="z3x1xze_184">Composant <code class="code" id="z3x1xze_185">GuestbookForm</code>:</span></p><ul class="list _bullet" id="z3x1xze_183"><li class="list__item" id="z3x1xze_186"><p id="z3x1xze_189">Doit &ecirc;tre un Client Component (pour vider le champ apr&egrave;s envoi via <code class="code" id="z3x1xze_190">ref</code> ou simplement pour utiliser <code class="code" id="z3x1xze_191">useFormStatus</code> dans un sous-composant).</p></li><li class="list__item" id="z3x1xze_187"><p id="z3x1xze_192">Doit contenir des champs &quot;Nom&quot; et &quot;Message&quot;.</p></li><li class="list__item" id="z3x1xze_188"><p id="z3x1xze_193">Utilisez un bouton avec <code class="code" id="z3x1xze_194">useFormStatus</code> pour montrer &quot;Envoi en cours...&quot;.</p></li></ul></li><li class="list__item" id="z3x1xze_173"><p id="z3x1xze_195"><span class="control" id="z3x1xze_197">Action Serveur :</span></p><ul class="list _bullet" id="z3x1xze_196"><li class="list__item" id="z3x1xze_198"><p id="z3x1xze_202">R&eacute;cup&egrave;re les donn&eacute;es.</p></li><li class="list__item" id="z3x1xze_199"><p id="z3x1xze_203">Attend 2 secondes (simulation).</p></li><li class="list__item" id="z3x1xze_200"><p id="z3x1xze_204">Ajoute le message au tableau.</p></li><li class="list__item" id="z3x1xze_201"><p id="z3x1xze_205">Revalide le chemin.</p></li></ul></li><li class="list__item" id="z3x1xze_174"><p id="z3x1xze_206"><span class="control" id="z3x1xze_208">Affichage :</span></p><ul class="list _bullet" id="z3x1xze_207"><li class="list__item" id="z3x1xze_209"><p id="z3x1xze_210">Affichez la liste des messages en dessous du formulaire.</p></li></ul></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h3></div><div class="collapse__content"><aside class="prompt" data-type="tip" data-title="" id="z3x1xze_211"><p id="z3x1xze_213"><span class="control" id="z3x1xze_219">1. L'action serveur (<code class="code" id="z3x1xze_220">app/actions.ts</code>)</span></p><div class="code-block" data-lang="tsx">
+'use server';
+
+import { revalidatePath } from &quot;next/cache&quot;;
+
+// Simuler une BDD persistante tant que le serveur tourne
+export type Entry = { name: string; message: string };
+export const db: Entry[] = []; 
+
+export async function addEntry(formData: FormData) {
+  const name = formData.get(&quot;name&quot;) as string;
+  const message = formData.get(&quot;message&quot;) as string;
+
+  // Petit délai pour voir le loader
+  await new Promise((resolve) =&gt; setTimeout(resolve, 2000));
+
+  if (name &amp;&amp; message) {
+    db.push({ name, message });
+    revalidatePath(&quot;/guestbook&quot;); // Rafraîchit la page
+  }
+}
+</div><p id="z3x1xze_215"><span class="control" id="z3x1xze_221">2. Le Bouton Submit (<code class="code" id="z3x1xze_222">components/SubmitBtn.tsx</code>)</span></p><div class="code-block" data-lang="tsx">
+'use client';
+import { useFormStatus } from &quot;react-dom&quot;;
+
+export default function SubmitBtn() {
+  const { pending } = useFormStatus();
+  return (
+    &lt;button 
+      disabled={pending}
+      className=&quot;bg-blue-600 text-white px-4 py-2 rounded disabled:bg-gray-400&quot;
+    &gt;
+      {pending ? &quot;Signature en cours...&quot; : &quot;Signer le livre&quot;}
+    &lt;/button&gt;
+  );
+}
+</div><p id="z3x1xze_217"><span class="control" id="z3x1xze_223">3. La Page (<code class="code" id="z3x1xze_224">app/guestbook/page.tsx</code>)</span></p><div class="code-block" data-lang="tsx">
+import { addEntry, db } from &quot;../actions&quot;; // Adapter le chemin
+import SubmitBtn from &quot;@/components/SubmitBtn&quot;;
+
+export default function Guestbook() {
+  return (
+    &lt;main className=&quot;max-w-xl mx-auto p-10&quot;&gt;
+      &lt;h1 className=&quot;text-3xl font-bold mb-8&quot;&gt;Livre d'Or&lt;/h1&gt;
+
+      &lt;form action={addEntry} className=&quot;flex flex-col gap-4 mb-10 border p-6 rounded bg-gray-50&quot;&gt;
+        &lt;input 
+          name=&quot;name&quot; 
+          placeholder=&quot;Votre nom&quot; 
+          required 
+          className=&quot;border p-2 rounded&quot;
+        /&gt;
+        &lt;textarea 
+          name=&quot;message&quot; 
+          placeholder=&quot;Votre message...&quot; 
+          required 
+          className=&quot;border p-2 rounded&quot;
+        /&gt;
+        &lt;SubmitBtn /&gt;
+      &lt;/form&gt;
+
+      &lt;div className=&quot;space-y-4&quot;&gt;
+        &lt;h2 className=&quot;text-xl font-semibold&quot;&gt;Messages récents :&lt;/h2&gt;
+        {db.length === 0 &amp;&amp; &lt;p className=&quot;text-gray-500&quot;&gt;Soyez le premier !&lt;/p&gt;}
+        {db.map((entry, i) =&gt; (
+          &lt;div key={i} className=&quot;border-b pb-2&quot;&gt;
+            &lt;p className=&quot;font-bold&quot;&gt;{entry.name}&lt;/p&gt;
+            &lt;p className=&quot;text-gray-700&quot;&gt;{entry.message}&lt;/p&gt;
+          &lt;/div&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/main&gt;
+  );
+}
+</div></aside></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><p id="z3x1xze_225"><span class="control" id="z3x1xze_236">Question 1 :</span> Quelle directive doit &ecirc;tre pr&eacute;sente au d&eacute;but d'une fonction pour qu'elle soit une Server Action ?</p><ol class="list _decimal" id="z3x1xze_226" type="1"><li class="list__item" id="z3x1xze_237"><p id="z3x1xze_241"><code class="code" id="z3x1xze_242">'use client'</code></p></li><li class="list__item" id="z3x1xze_238"><p id="z3x1xze_243"><code class="code" id="z3x1xze_244">'use server'</code></p></li><li class="list__item" id="z3x1xze_239"><p id="z3x1xze_245"><code class="code" id="z3x1xze_246">'server action'</code></p></li><li class="list__item" id="z3x1xze_240"><p id="z3x1xze_247"><code class="code" id="z3x1xze_248">async function</code></p></li></ol><p id="z3x1xze_227"><span class="control" id="z3x1xze_249">Question 2 :</span> Comment r&eacute;cup&eacute;rer la valeur d'un input nomm&eacute; &quot;username&quot; dans une Server Action ?</p><ol class="list _decimal" id="z3x1xze_228" type="1"><li class="list__item" id="z3x1xze_250"><p id="z3x1xze_254"><code class="code" id="z3x1xze_255">req.body.username</code></p></li><li class="list__item" id="z3x1xze_251"><p id="z3x1xze_256"><code class="code" id="z3x1xze_257">formData.get('username')</code></p></li><li class="list__item" id="z3x1xze_252"><p id="z3x1xze_258"><code class="code" id="z3x1xze_259">useState('username')</code></p></li><li class="list__item" id="z3x1xze_253"><p id="z3x1xze_260"><code class="code" id="z3x1xze_261">document.getElementById('username').value</code></p></li></ol><p id="z3x1xze_229"><span class="control" id="z3x1xze_262">Question 3 :</span> &Agrave; quoi sert <code class="code" id="z3x1xze_263">revalidatePath('/blog')</code>?</p><ol class="list _decimal" id="z3x1xze_230" type="1"><li class="list__item" id="z3x1xze_264"><p id="z3x1xze_267">&Agrave; rediriger l'utilisateur vers le blog.</p></li><li class="list__item" id="z3x1xze_265"><p id="z3x1xze_268">&Agrave; valider les donn&eacute;es du formulaire.</p></li><li class="list__item" id="z3x1xze_266"><p id="z3x1xze_269">&Agrave; effacer le cache de la page blog pour afficher les nouvelles donn&eacute;es.</p></li></ol><p id="z3x1xze_231"><span class="control" id="z3x1xze_270">Question 4 :</span> Pour utiliser <code class="code" id="z3x1xze_271">useFormStatus</code> (gestion du loading), le composant doit &ecirc;tre :</p><ol class="list _decimal" id="z3x1xze_232" type="1"><li class="list__item" id="z3x1xze_272"><p id="z3x1xze_275">Un Server Component.</p></li><li class="list__item" id="z3x1xze_273"><p id="z3x1xze_276">Un Client Component.</p></li><li class="list__item" id="z3x1xze_274"><p id="z3x1xze_277">D&eacute;fini directement dans la page.</p></li></ol><p id="z3x1xze_233"><span class="control" id="z3x1xze_278">Question 5 :</span> Peut-on appeler une Server Action depuis un <code class="code" id="z3x1xze_279">useEffect</code> ou un <code class="code" id="z3x1xze_280">onClick</code>?</p><ol class="list _decimal" id="z3x1xze_234" type="1"><li class="list__item" id="z3x1xze_281"><p id="z3x1xze_283">Non, uniquement via l'attribut <code class="code" id="z3x1xze_284">action</code> d'un formulaire.</p></li><li class="list__item" id="z3x1xze_282"><p id="z3x1xze_285">Oui, c'est juste une fonction asynchrone JavaScript standard.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-auto-valuation" data-toc="correction-auto-valuation">Correction Auto-&eacute;valuation</h3></div><div class="collapse__content"><aside class="prompt" data-type="tip" data-title="" id="z3x1xze_286"><p id="z3x1xze_288"><span class="control" id="z3x1xze_290">R&eacute;ponses :</span></p><ol class="list _decimal" id="z3x1xze_289" type="1"><li class="list__item" id="z3x1xze_291"><p id="z3x1xze_296"><span class="control" id="z3x1xze_297">R&eacute;ponse 2 : <code class="code" id="z3x1xze_298">'use server'</code></span>.</p></li><li class="list__item" id="z3x1xze_292"><p id="z3x1xze_299"><span class="control" id="z3x1xze_300">R&eacute;ponse 2 : <code class="code" id="z3x1xze_301">formData.get('username')</code></span>.</p></li><li class="list__item" id="z3x1xze_293"><p id="z3x1xze_302"><span class="control" id="z3x1xze_303">R&eacute;ponse 3 : &Agrave; effacer le cache</span>. C'est ce qui permet &agrave; l'interface de se mettre &agrave; jour.</p></li><li class="list__item" id="z3x1xze_294"><p id="z3x1xze_304"><span class="control" id="z3x1xze_305">R&eacute;ponse 2 : Un Client Component</span>. Tous les hooks React n&eacute;cessitent <code class="code" id="z3x1xze_306">'use client'</code>.</p></li><li class="list__item" id="z3x1xze_295"><p id="z3x1xze_307"><span class="control" id="z3x1xze_308">R&eacute;ponse 2 : Oui</span>. Bien que l'utilisation principale soit via les formulaires, on peut invoquer une Server Action n'importe o&ugrave; (ex: <code class="code" id="z3x1xze_309">onClick={() =&gt; myAction()}</code>).</p></li></ol></aside></div></div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">🎓 Conclusion</h2><p id="z3x1xze_310">Vous poss&eacute;dez maintenant les comp&eacute;tences d'un d&eacute;veloppeur Fullstack ! Vous savez cr&eacute;er des interfaces (Modules 1-3), r&eacute;cup&eacute;rer des donn&eacute;es (Module 4) et maintenant modifier ces donn&eacute;es via les Server Actions.</p><p id="z3x1xze_311">Ce mod&egrave;le simplifie &eacute;norm&eacute;ment le code en supprimant la couche API interm&eacute;diaire pour les besoins internes de l'application.</p><section class="chapter"><h3 id="pour-aller-plus-loin" data-toc="pour-aller-plus-loin">Pour aller plus loin</h3><p id="z3x1xze_314">Dans une vraie application, vous aurez besoin de styliser tout cela pour que ce soit agr&eacute;able &agrave; l'&oelig;il. Dans le prochain module, nous parlerons de <span class="control" id="z3x1xze_315">CSS, Tailwind et des Assets</span>.</p></section><section class="chapter"><h3 id="suggestion-de-projet-niveau-avanc" data-toc="suggestion-de-projet-niveau-avanc">Suggestion de projet (Niveau Avanc&eacute;)</h3><p id="z3x1xze_316"><span class="control" id="z3x1xze_318">&quot;Todo List Drag &amp; Drop&quot;</span>:</p><ul class="list _bullet" id="z3x1xze_317"><li class="list__item" id="z3x1xze_319"><p id="z3x1xze_323">Affichez une liste de t&acirc;ches.</p></li><li class="list__item" id="z3x1xze_320"><p id="z3x1xze_324">Utilisez une Server Action pour ajouter une t&acirc;che.</p></li><li class="list__item" id="z3x1xze_321"><p id="z3x1xze_325">Utilisez une Server Action pour supprimer une t&acirc;che (bouton avec form action).</p></li><li class="list__item" id="z3x1xze_322"><p id="z3x1xze_326"><span class="emphasis" id="z3x1xze_327">(Bonus)</span>: Ajoutez un bouton pour passer une t&acirc;che en &quot;Termin&eacute;&quot; qui met &agrave; jour la base de donn&eacute;es sans rechargement visible (juste une Server Action invoqu&eacute;e au clic).</p></li></ul></section></section><div class="last-modified">25 novembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-04.html" class="navigation-links__prev">Module 4 : Gestion des Donn&eacute;es (Data Fetching)</a><a href="module-06.html" class="navigation-links__next">Module 6 : Style et Assets</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>

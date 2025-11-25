@@ -1,0 +1,149 @@
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+<html lang="en-US" data-preset="contrast" data-primary-color="#307FFF"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="built-on" content="2025-11-25T11:20:40.656469"><title>Module 7 : Backend et Route Handlers | next</title><script type="application/json" id="virtual-toc-data">[{"id":"objectifs-p-dagogiques","level":0,"title":"Objectifs pédagogiques","anchor":"#objectifs-p-dagogiques"},{"id":"introduction","level":0,"title":"Introduction","anchor":"#introduction"},{"id":"1-cr-ation-d-une-route-api","level":0,"title":"1. Création d\u0027une Route API","anchor":"#1-cr-ation-d-une-route-api"},{"id":"2-gestion-des-requ-tes-request-response","level":0,"title":"2. Gestion des Requêtes (Request / Response)","anchor":"#2-gestion-des-requ-tes-request-response"},{"id":"3-routes-dynamiques-api","level":0,"title":"3. Routes Dynamiques API","anchor":"#3-routes-dynamiques-api"},{"id":"4-middleware-le-gardien","level":0,"title":"4. Middleware (Le Gardien)","anchor":"#4-middleware-le-gardien"},{"id":"tp-cr-ation-d-une-api-de-t-ches","level":0,"title":"TP : Création d\u0027une API de Tâches","anchor":"#tp-cr-ation-d-une-api-de-t-ches"},{"id":"auto-valuation","level":0,"title":"Auto-évaluation","anchor":"#auto-valuation"},{"id":"conclusion","level":0,"title":"Conclusion","anchor":"#conclusion"}]</script><script type="application/json" id="topic-shortcuts"></script><link href="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.css" rel="stylesheet"><meta name="msapplication-TileColor" content="#000000"><link rel="apple-touch-icon" sizes="180x180" href="https://jetbrains.com/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://jetbrains.com/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="https://jetbrains.com/favicon-16x16.png"><meta name="msapplication-TileImage" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-144x144.png"><meta name="msapplication-square70x70logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-70x70.png"><meta name="msapplication-square150x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-150x150.png"><meta name="msapplication-wide310x150logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x150.png"><meta name="msapplication-square310x310logo" content="https://resources.jetbrains.com/storage/ui/favicons/mstile-310x310.png"><meta name="image" content=""><!-- Open Graph --><meta property="og:title" content="Module 7 : Backend et Route Handlers | next"><meta property="og:description" content=""><meta property="og:image" content=""><meta property="og:site_name" content="next Help"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:url" content="writerside-documentation/module-07.html"><!-- End Open Graph --><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content=""><meta name="twitter:title" content="Module 7 : Backend et Route Handlers | next"><meta name="twitter:description" content=""><meta name="twitter:creator" content=""><meta name="twitter:image:src" content=""><!-- End Twitter Card --><!-- Schema.org WebPage --><script type="application/ld+json">{
+    "@context": "http://schema.org",
+    "@type": "WebPage",
+    "@id": "writerside-documentation/module-07.html#webpage",
+    "url": "writerside-documentation/module-07.html",
+    "name": "Module 7 : Backend et Route Handlers | next",
+    "description": "",
+    "image": "",
+    "inLanguage":"en-US"
+}</script><!-- End Schema.org --><!-- Schema.org WebSite --><script type="application/ld+json">{
+    "@type": "WebSite",
+    "@id": "writerside-documentation/#website",
+    "url": "writerside-documentation/",
+    "name": "next Help"
+}</script><!-- End Schema.org --></head><body data-id="module-07" data-main-title="Module 7 : Backend et Route Handlers" data-article-props="{&quot;seeAlsoStyle&quot;:&quot;links&quot;}" data-template="article" data-breadcrumbs=""><div class="wrapper"><main class="panel _main"><header class="panel__header"><div class="container"><h3>next  Help</h3><div class="panel-trigger"></div></div></header><section class="panel__content"><div class="container"><article class="article" data-shortcut-switcher="inactive"><h1 data-toc="module-07" id="module-07.md">Module 7 : Backend et Route Handlers</h1><section class="chapter"><h2 id="objectifs-p-dagogiques" data-toc="objectifs-p-dagogiques">Objectifs p&eacute;dagogiques</h2><ul class="list _bullet" id="z3x37yg_12"><li class="list__item" id="z3x37yg_13"><p id="z3x37yg_17">Cr&eacute;er des endpoints API REST (GET, POST, PUT, DELETE) au sein de Next.js.</p></li><li class="list__item" id="z3x37yg_14"><p id="z3x37yg_18">Comprendre quand utiliser un Route Handler plut&ocirc;t qu'une Server Action.</p></li><li class="list__item" id="z3x37yg_15"><p id="z3x37yg_19">Manipuler les requ&ecirc;tes (Headers, Cookies, Query Params).</p></li><li class="list__item" id="z3x37yg_16"><p id="z3x37yg_20">Utiliser les Middlewares pour intercepter les requ&ecirc;tes.</p></li></ul></section><section class="chapter"><h2 id="introduction" data-toc="introduction">Introduction</h2><p id="z3x37yg_21">Jusqu'&agrave; pr&eacute;sent, nous avons utilis&eacute; les <span class="control" id="z3x37yg_27">Server Actions</span> pour g&eacute;rer les interactions depuis notre interface React (formulaires, boutons). C'est parfait quand c'est <span class="emphasis" id="z3x37yg_28">notre</span> site qui parle &agrave; <span class="emphasis" id="z3x37yg_29">notre</span> serveur.</p><p id="z3x37yg_22">Mais parfois, vous avez besoin d'ouvrir une porte vers l'ext&eacute;rieur :</p><ul class="list _bullet" id="z3x37yg_23"><li class="list__item" id="z3x37yg_30"><p id="z3x37yg_33">Une application mobile a besoin de lire vos donn&eacute;es (JSON).</p></li><li class="list__item" id="z3x37yg_31"><p id="z3x37yg_34">Stripe (paiement) veut vous envoyer une confirmation (Webhook).</p></li><li class="list__item" id="z3x37yg_32"><p id="z3x37yg_35">Vous voulez construire une API publique.</p></li></ul><p id="z3x37yg_24">Pour cela, Next.js vous permet de cr&eacute;er des routes API classiques via les <span class="control" id="z3x37yg_36">Route Handlers</span>.</p><aside class="prompt" data-type="note" data-title="" id="z3x37yg_25"><p><b id="z3x37yg_37">Analogie : Le Guichet vs La Bo&icirc;te aux Lettres</b><br> <b id="z3x37yg_39">Server Actions</b>: C'est comme parler directement au guichetier (le serveur) &agrave; l'int&eacute;rieur de la banque. C'est int&eacute;gr&eacute;, s&eacute;curis&eacute;, et fait pour les clients pr&eacute;sents. <br> <b id="z3x37yg_41">Route Handlers</b>: C'est la bo&icirc;te aux lettres de d&eacute;p&ocirc;t &agrave; l'ext&eacute;rieur. N'importe qui (le facteur, un coursier, un passant) peut y d&eacute;poser quelque chose s'il respecte le format. C'est le point d'entr&eacute;e standardis&eacute; pour le monde ext&eacute;rieur.</p></aside></section><section class="chapter"><h2 id="1-cr-ation-d-une-route-api" data-toc="1-cr-ation-d-une-route-api">1. Cr&eacute;ation d'une Route API</h2><section class="chapter"><h3 id="la-th-orie-le-fichier-route-ts" data-toc="la-th-orie-le-fichier-route-ts">La Th&eacute;orie : Le fichier <code class="code" id="z3x37yg_47">route.ts</code></h3><p id="z3x37yg_45">Pour cr&eacute;er une API, on cr&eacute;e un fichier nomm&eacute; <code class="code" id="z3x37yg_48">route.ts</code> (ou <code class="code" id="z3x37yg_49">.js</code>) dans un dossier de <code class="code" id="z3x37yg_50">app/</code>. Ce fichier ne doit pas exporter de composant React, mais des fonctions nomm&eacute;es selon les verbes HTTP : <code class="code" id="z3x37yg_51">GET</code>, <code class="code" id="z3x37yg_52">POST</code>, <code class="code" id="z3x37yg_53">PUT</code>, <code class="code" id="z3x37yg_54">DELETE</code>, <code class="code" id="z3x37yg_55">PATCH</code>.</p><ul class="list _bullet" id="z3x37yg_46"><li class="list__item" id="z3x37yg_56"><p id="z3x37yg_58">Chemin : <code class="code" id="z3x37yg_59">app/api/users/route.ts</code></p></li><li class="list__item" id="z3x37yg_57"><p id="z3x37yg_60">URL correspondante : <code class="code" id="z3x37yg_61">http://localhost:3000/api/users</code></p></li></ul></section><section class="chapter"><h3 id="exemple-une-api-json-simple" data-toc="exemple-une-api-json-simple">Exemple : Une API JSON simple</h3><div class="code-block" data-lang="ts">
+// app/api/hello/route.ts
+import { NextResponse } from 'next/server';
+
+export async function GET() {
+  return NextResponse.json({ 
+    message: &quot;Bonjour depuis l'API Next.js !&quot;,
+    timestamp: Date.now()
+  });
+}
+</div><p id="z3x37yg_63">Si vous visitez <code class="code" id="z3x37yg_65">/api/hello</code> dans votre navigateur, vous verrez le JSON.</p></section></section><section class="chapter"><h2 id="2-gestion-des-requ-tes-request-response" data-toc="2-gestion-des-requ-tes-request-response">2. Gestion des Requ&ecirc;tes (Request / Response)</h2><p id="z3x37yg_66">Les Route Handlers re&ccedil;oivent un objet <code class="code" id="z3x37yg_69">request</code> standard du Web.</p><section class="chapter"><h3 id="lire-les-donn-es-post" data-toc="lire-les-donn-es-post">Lire les donn&eacute;es (POST)</h3><div class="code-block" data-lang="ts">
+// app/api/contact/route.ts
+import { NextResponse } from 'next/server';
+
+export async function POST(request: Request) {
+  // Lire le body (JSON)
+  const body = await request.json();
+  
+  console.log(&quot;Reçu :&quot;, body);
+
+  if (!body.email) {
+    return NextResponse.json(
+      { error: &quot;Email manquant&quot; }, 
+      { status: 400 }
+    );
+  }
+
+  return NextResponse.json({ success: true, received: body });
+}
+</div></section><section class="chapter"><h3 id="lire-les-param-tres-get-avec-query-params" data-toc="lire-les-param-tres-get-avec-query-params">Lire les param&egrave;tres (GET avec Query Params)</h3><p id="z3x37yg_71">Imaginez l'URL <code class="code" id="z3x37yg_74">/api/search?query=iphone</code>.</p><div class="code-block" data-lang="ts">
+// app/api/search/route.ts
+import { NextRequest, NextResponse } from 'next/server';
+
+export async function GET(request: NextRequest) {
+  const searchParams = request.nextUrl.searchParams;
+  const query = searchParams.get('query'); // &quot;iphone&quot;
+
+  return NextResponse.json({ search: query });
+}
+</div></section></section><section class="chapter"><h2 id="3-routes-dynamiques-api" data-toc="3-routes-dynamiques-api">3. Routes Dynamiques API</h2><p id="z3x37yg_75">Comme pour les pages, on peut utiliser des crochets <code class="code" id="z3x37yg_79">[id]</code>.</p><ul class="list _bullet" id="z3x37yg_76"><li class="list__item" id="z3x37yg_80"><p id="z3x37yg_82">Fichier : <code class="code" id="z3x37yg_83">app/api/products/[id]/route.ts</code></p></li><li class="list__item" id="z3x37yg_81"><p id="z3x37yg_84">URL : <code class="code" id="z3x37yg_85">/api/products/123</code></p></li></ul><div class="code-block" data-lang="ts">
+// app/api/products/[id]/route.ts
+import { NextResponse } from 'next/server';
+
+// Le 2ème argument contient les params
+export async function GET(request: Request, { params }: { params: { id: string } }) {
+  const id = params.id;
+  
+  // Simulation BDD
+  return NextResponse.json({ 
+    id: id, 
+    name: `Produit numéro ${id}` 
+  });
+}
+
+export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+  // Logique de suppression...
+  return NextResponse.json({ message: `Produit ${params.id} supprimé` });
+}
+</div></section><section class="chapter"><h2 id="4-middleware-le-gardien" data-toc="4-middleware-le-gardien">4. Middleware (Le Gardien)</h2><p id="z3x37yg_86">Le Middleware est un bout de code qui s'ex&eacute;cute <span class="control" id="z3x37yg_89">avant</span> que la requ&ecirc;te n'arrive &agrave; votre page ou votre API. C'est l'endroit id&eacute;al pour v&eacute;rifier une authentification ou rediriger un utilisateur.</p><p id="z3x37yg_87">Il se d&eacute;finit dans un fichier unique <code class="code" id="z3x37yg_90">middleware.ts</code> &agrave; la racine du projet (au m&ecirc;me niveau que <code class="code" id="z3x37yg_91">app/</code>).</p><section class="chapter"><h3 id="exemple-bloquer-l-acc-s-au-dashboard" data-toc="exemple-bloquer-l-acc-s-au-dashboard">Exemple : Bloquer l'acc&egrave;s au Dashboard</h3><div class="code-block" data-lang="ts">
+// middleware.ts
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+export function middleware(request: NextRequest) {
+  
+  // Vérifier si on est sur une route privée
+  if (request.nextUrl.pathname.startsWith('/dashboard')) {
+    
+    // Vérifier un cookie d'auth (fictif)
+    const token = request.cookies.get('auth-token');
+
+    if (!token) {
+      // Rediriger vers le login
+      return NextResponse.redirect(new URL('/login', request.url));
+    }
+  }
+
+  // Sinon, on laisse passer
+  return NextResponse.next();
+}
+
+// Optionnel : Configurer sur quelles routes il s'applique
+export const config = {
+  matcher: '/dashboard/:path*',
+};
+</div></section></section><section class="chapter"><h2 id="tp-cr-ation-d-une-api-de-t-ches" data-toc="tp-cr-ation-d-une-api-de-t-ches">TP : Cr&eacute;ation d'une API de T&acirc;ches</h2><p id="z3x37yg_94"><span class="control" id="z3x37yg_99">Objectif :</span> Cr&eacute;er une API REST compl&egrave;te pour g&eacute;rer une liste de t&acirc;ches, testable avec un outil comme Postman ou Thunder Client (ou via le navigateur pour le GET).</p><p id="z3x37yg_95"><span class="control" id="z3x37yg_100">Consignes :</span></p><ol class="list _decimal" id="z3x37yg_96" type="1"><li class="list__item" id="z3x37yg_101"><p id="z3x37yg_105"><span class="control" id="z3x37yg_107">Stockage :</span> Utilisez une variable globale simple pour stocker les t&acirc;ches en m&eacute;moire (comme au module 5).</p><ul class="list _bullet" id="z3x37yg_106"><li class="list__item" id="z3x37yg_108"><p id="z3x37yg_109"><code class="code" id="z3x37yg_110">let tasks = [{ id: 1, title: &quot;Apprendre Next.js&quot; }]</code>.</p></li></ul></li><li class="list__item" id="z3x37yg_102"><p id="z3x37yg_111"><span class="control" id="z3x37yg_112">GET <code class="code" id="z3x37yg_113">/api/todos</code>:</span> Retourne la liste compl&egrave;te des t&acirc;ches.</p></li><li class="list__item" id="z3x37yg_103"><p id="z3x37yg_114"><span class="control" id="z3x37yg_115">POST <code class="code" id="z3x37yg_117">/api/todos</code>:</span> Accepte un JSON <code class="code" id="z3x37yg_116">{ title: &quot;...&quot; }</code>, cr&eacute;e une nouvelle t&acirc;che avec un ID al&eacute;atoire, l'ajoute &agrave; la liste et retourne la t&acirc;che cr&eacute;&eacute;e.</p></li><li class="list__item" id="z3x37yg_104"><p id="z3x37yg_118"><span class="control" id="z3x37yg_119">DELETE <code class="code" id="z3x37yg_120">/api/todos/[id]</code>:</span> Supprime la t&acirc;che correspondante &agrave; l'ID et retourne un succ&egrave;s.</p></li></ol><p id="z3x37yg_97"><span class="control" id="z3x37yg_121">Outil de test :</span> Si vous n'avez pas Postman, vous pouvez cr&eacute;er une petite page <code class="code" id="z3x37yg_122">test-api/page.tsx</code> avec des boutons qui font des <code class="code" id="z3x37yg_123">fetch</code> c&ocirc;t&eacute; client vers votre API.</p><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-du-tp" data-toc="correction-du-tp">Correction du TP</h3></div><div class="collapse__content"><aside class="prompt" data-type="tip" data-title="" id="z3x37yg_124"><p id="z3x37yg_126"><span class="control" id="z3x37yg_131">Fichier <code class="code" id="z3x37yg_132">app/api/todos/route.ts</code></span></p><div class="code-block" data-lang="ts">
+import { NextResponse } from &quot;next/server&quot;;
+
+// &quot;Base de données&quot; en mémoire
+let todos = [
+  { id: 1, title: &quot;Apprendre les API Next.js&quot; }
+];
+
+export async function GET() {
+  return NextResponse.json(todos);
+}
+
+export async function POST(request: Request) {
+  const body = await request.json();
+  
+  if (!body.title) {
+    return NextResponse.json({ error: &quot;Title required&quot; }, { status: 400 });
+  }
+
+  const newTodo = {
+    id: Date.now(),
+    title: body.title
+  };
+
+  todos.push(newTodo);
+  
+  return NextResponse.json(newTodo, { status: 201 });
+}
+</div><p id="z3x37yg_128"><span class="control" id="z3x37yg_133">Fichier <code class="code" id="z3x37yg_134">app/api/todos/[id]/route.ts</code></span></p><div class="code-block" data-lang="ts">
+import { NextResponse } from &quot;next/server&quot;;
+
+// On doit importer la même variable 'todos' si elle est dans un fichier externe.
+// Pour l'exercice simplifié, attention : si 'todos' est redéfini ici, ça ne marchera pas entre les fichiers.
+// Idéalement, mettez 'todos' dans un fichier `lib/db.ts` et importez-le.
+
+// Supposons l'import : import { todos, deleteTodo } from '@/lib/db';
+
+export async function DELETE(
+  request: Request, 
+  { params }: { params: { id: string } }
+) {
+  const id = parseInt(params.id);
+  
+  // Logique de suppression (exemple simplifié)
+  // En réalité, on modifierait le tableau importé
+  
+  return NextResponse.json({ message: `Todo ${id} deleted` });
+}
+</div><p id="z3x37yg_130"><span class="emphasis" id="z3x37yg_135">Note technique : En d&eacute;veloppement, Next.js vide parfois la m&eacute;moire lors du rafra&icirc;chissement rapide. Pour un vrai test persistant, il faudrait &eacute;crire dans un fichier JSON ou une vraie BDD.</span></p></aside></div></div></section></section><section class="chapter"><h2 id="auto-valuation" data-toc="auto-valuation">Auto-&eacute;valuation</h2><p id="z3x37yg_136"><span class="control" id="z3x37yg_147">Question 1 :</span> Quel est le nom du fichier pour cr&eacute;er une route API dans <code class="code" id="z3x37yg_148">app/users/</code>?</p><ol class="list _decimal" id="z3x37yg_137" type="1"><li class="list__item" id="z3x37yg_149"><p id="z3x37yg_153"><code class="code" id="z3x37yg_154">api.ts</code></p></li><li class="list__item" id="z3x37yg_150"><p id="z3x37yg_155"><code class="code" id="z3x37yg_156">server.ts</code></p></li><li class="list__item" id="z3x37yg_151"><p id="z3x37yg_157"><code class="code" id="z3x37yg_158">route.ts</code></p></li><li class="list__item" id="z3x37yg_152"><p id="z3x37yg_159"><code class="code" id="z3x37yg_160">index.js</code></p></li></ol><p id="z3x37yg_138"><span class="control" id="z3x37yg_161">Question 2 :</span> Quelle fonction export&eacute;e correspond &agrave; une requ&ecirc;te HTTP permettant d'envoyer des donn&eacute;es pour cr&eacute;ation ?</p><ol class="list _decimal" id="z3x37yg_139" type="1"><li class="list__item" id="z3x37yg_162"><p id="z3x37yg_166"><code class="code" id="z3x37yg_167">export async function GET()</code></p></li><li class="list__item" id="z3x37yg_163"><p id="z3x37yg_168"><code class="code" id="z3x37yg_169">export async function CREATE()</code></p></li><li class="list__item" id="z3x37yg_164"><p id="z3x37yg_170"><code class="code" id="z3x37yg_171">export async function POST()</code></p></li><li class="list__item" id="z3x37yg_165"><p id="z3x37yg_172"><code class="code" id="z3x37yg_173">export default function handler()</code></p></li></ol><p id="z3x37yg_140"><span class="control" id="z3x37yg_174">Question 3 :</span> Comment lire le corps JSON d'une requ&ecirc;te dans un Route Handler ?</p><ol class="list _decimal" id="z3x37yg_141" type="1"><li class="list__item" id="z3x37yg_175"><p id="z3x37yg_178"><code class="code" id="z3x37yg_179">const body = req.body;</code></p></li><li class="list__item" id="z3x37yg_176"><p id="z3x37yg_180"><code class="code" id="z3x37yg_181">const body = await request.json();</code></p></li><li class="list__item" id="z3x37yg_177"><p id="z3x37yg_182"><code class="code" id="z3x37yg_183">const body = JSON.parse(request);</code></p></li></ol><p id="z3x37yg_142"><span class="control" id="z3x37yg_184">Question 4 :</span> &Agrave; quoi sert le fichier <code class="code" id="z3x37yg_185">middleware.ts</code>?</p><ol class="list _decimal" id="z3x37yg_143" type="1"><li class="list__item" id="z3x37yg_186"><p id="z3x37yg_189">&Agrave; d&eacute;finir les styles CSS globaux.</p></li><li class="list__item" id="z3x37yg_187"><p id="z3x37yg_190">&Agrave; cr&eacute;er des composants r&eacute;utilisables.</p></li><li class="list__item" id="z3x37yg_188"><p id="z3x37yg_191">&Agrave; intercepter les requ&ecirc;tes avant qu'elles n'atteignent les routes (ex: Auth).</p></li></ol><p id="z3x37yg_144"><span class="control" id="z3x37yg_192">Question 5 :</span> Quand devriez-vous utiliser un Route Handler plut&ocirc;t qu'une Server Action ?</p><ol class="list _decimal" id="z3x37yg_145" type="1"><li class="list__item" id="z3x37yg_193"><p id="z3x37yg_196">Pour g&eacute;rer la soumission d'un formulaire <code class="code" id="z3x37yg_197">&lt;form&gt;</code>.</p></li><li class="list__item" id="z3x37yg_194"><p id="z3x37yg_198">Pour construire une API publique accessible par une application mobile.</p></li><li class="list__item" id="z3x37yg_195"><p id="z3x37yg_199">Pour r&eacute;cup&eacute;rer des donn&eacute;es dans un composant React.</p></li></ol><section class="chapter"><div class="collapse"><div class="collapse__title"><h3 id="correction-auto-valuation" data-toc="correction-auto-valuation">Correction Auto-&eacute;valuation</h3></div><div class="collapse__content"><aside class="prompt" data-type="tip" data-title="" id="z3x37yg_200"><p id="z3x37yg_202"><span class="control" id="z3x37yg_204">R&eacute;ponses :</span></p><ol class="list _decimal" id="z3x37yg_203" type="1"><li class="list__item" id="z3x37yg_205"><p id="z3x37yg_210"><span class="control" id="z3x37yg_211">R&eacute;ponse 3 : <code class="code" id="z3x37yg_212">route.ts</code></span>.</p></li><li class="list__item" id="z3x37yg_206"><p id="z3x37yg_213"><span class="control" id="z3x37yg_214">R&eacute;ponse 3 : <code class="code" id="z3x37yg_215">export async function POST()</code></span>.</p></li><li class="list__item" id="z3x37yg_207"><p id="z3x37yg_216"><span class="control" id="z3x37yg_217">R&eacute;ponse 2 : <code class="code" id="z3x37yg_218">const body = await request.json();</code></span>.</p></li><li class="list__item" id="z3x37yg_208"><p id="z3x37yg_219"><span class="control" id="z3x37yg_220">R&eacute;ponse 3 : &Agrave; intercepter les requ&ecirc;tes</span>.</p></li><li class="list__item" id="z3x37yg_209"><p id="z3x37yg_221"><span class="control" id="z3x37yg_222">R&eacute;ponse 2 : Pour une API publique</span>. Pour les besoins internes (React vers Next), les Server Actions sont pr&eacute;f&eacute;rables.</p></li></ol></aside></div></div></section></section><section class="chapter"><h2 id="conclusion" data-toc="conclusion">Conclusion</h2><p id="z3x37yg_223">Vous savez maintenant comment transformer votre application Next.js en une API backend &agrave; part enti&egrave;re ! Vous n'avez pas besoin d'un serveur Express.js ou Node.js s&eacute;par&eacute;. Tout est au m&ecirc;me endroit.</p><section class="chapter"><h3 id="pour-aller-plus-loin" data-toc="pour-aller-plus-loin">Pour aller plus loin</h3><p id="z3x37yg_226">Votre application fonctionne, mais si personne ne la trouve sur Google, elle ne sert &agrave; rien. Le prochain module est crucial pour la visibilit&eacute; : <span class="control" id="z3x37yg_227">SEO et M&eacute;tadonn&eacute;es</span>.</p></section><section class="chapter"><h3 id="suggestion-de-projet-niveau-avanc" data-toc="suggestion-de-projet-niveau-avanc">Suggestion de projet (Niveau Avanc&eacute;)</h3><p id="z3x37yg_228"><span class="control" id="z3x37yg_230">&quot;Raccourcisseur d'URL&quot;</span>:</p><ul class="list _bullet" id="z3x37yg_229"><li class="list__item" id="z3x37yg_231"><p id="z3x37yg_235">Cr&eacute;ez une API POST <code class="code" id="z3x37yg_236">/api/shorten</code> qui prend une URL longue et retourne un code court (ex: <code class="code" id="z3x37yg_237">abc</code>). Stockez le lien <code class="code" id="z3x37yg_238">abc -&gt; URL</code> en BDD.</p></li><li class="list__item" id="z3x37yg_232"><p id="z3x37yg_239">Cr&eacute;ez une route dynamique <code class="code" id="z3x37yg_240">app/[code]/route.ts</code>.</p></li><li class="list__item" id="z3x37yg_233"><p id="z3x37yg_241">Dans le <code class="code" id="z3x37yg_242">GET</code> de cette route, cherchez l'URL longue correspondante et utilisez <code class="code" id="z3x37yg_243">NextResponse.redirect(longUrl)</code>.</p></li><li class="list__item" id="z3x37yg_234"><p id="z3x37yg_244">Vous avez cr&eacute;&eacute; votre propre <code class="code" id="z3x37yg_245">bit.ly</code>!</p></li></ul></section></section><div class="last-modified">25 novembre 2025</div><div data-feedback-placeholder="true"></div><div class="navigation-links _bottom"><a href="module-06.html" class="navigation-links__prev">Module 6 : Style et Assets</a><a href="module-08.html" class="navigation-links__next">Module 8 : SEO et M&eacute;tadonn&eacute;es</a></div></article><div id="disqus_thread"></div></div></section></main></div><script src="https://resources.jetbrains.com/writerside/apidoc/6.22.0-b776/app.js"></script></body></html>
